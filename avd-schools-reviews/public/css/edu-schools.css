@@ -1,0 +1,52 @@
+/* AVD Schools and Reviews — Educational Schools Widget
+   Extends schools-luxury.css + schools.css. Adds sector badge colors. */
+
+/* ── Sector badges (Luxury layout) ─────────────── */
+.avdsr-edu-badge {
+  border: 1px solid currentColor;
+}
+.avdsr-edu-badge--public {
+  color: var(--edu-public-color, #2563eb);
+  background: var(--edu-public-bg, #eff4ff);
+  border-color: var(--edu-public-border, #bfd4fe);
+}
+.avdsr-edu-badge--private {
+  color: var(--edu-private-color, #9333ea);
+  background: var(--edu-private-bg, #f6effe);
+  border-color: var(--edu-private-border, #ddc7f8);
+}
+.avdsr-edu-badge--unknown {
+  color: var(--edu-unknown-color, #64748b);
+  background: var(--edu-unknown-bg, #f1f5f9);
+  border-color: var(--edu-unknown-border, #cbd5e1);
+}
+
+/* ── Classic layout: sector color hint on type label ─── */
+.avdsr-edu-classic .avdsr-sch-type {
+  font-weight: 600;
+}
+
+/* ── Filtered-empty state ──────────────────────── */
+.avdsr-edu-classic .avdsr-sch-row[hidden] { display: none; }
+
+/* ── Error ─────────────────────────────────────── */
+.avdsr-edu-error {
+  padding: 14px 18px;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  font-size: .875rem;
+  color: #991b1b;
+}
+
+/* Slightly wider TYPE column in luxury layout to fit "Private Elementary" */
+.avdsr-edu-wrap .avdsr-sl-table-head,
+.avdsr-edu-wrap .avdsr-sl-row {
+  grid-template-columns: 48px 1fr 140px 90px 160px;
+}
+@media (max-width: 720px) {
+  .avdsr-edu-wrap .avdsr-sl-table-head { display: none; }
+  .avdsr-edu-wrap .avdsr-sl-row {
+    grid-template-columns: 40px 1fr;
+  }
+}

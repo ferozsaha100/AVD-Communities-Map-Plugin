@@ -1,0 +1,235 @@
+/* AVD Schools and Reviews — Demographics Widget */
+
+.avdsr-dem-wrap {
+  --dem-bg:           #ffffff;
+  --dem-title-color:  #111111;
+  --dem-title-font:   'Georgia', serif;
+  --dem-title-size:   2rem;
+  --dem-body-font:    inherit;
+  --dem-desc-color:   #555555;
+  --dem-tab-color:    #555555;
+  --dem-tab-border:   #cccccc;
+  --dem-tab-active-bg:    #7aada0;
+  --dem-tab-active-color: #ffffff;
+  --dem-tab-radius:   100px;
+  --dem-divider:      #e8e8e8;
+  --dem-stat-val-color:  #111111;
+  --dem-stat-val-font:   inherit;
+  --dem-stat-val-size:   1.6rem;
+  --dem-stat-label-color:#888888;
+  --dem-bar-bg:       #e8e8e8;
+  --dem-bar-fill:     #7aada0;
+  --dem-bar-label:    #777777;
+  --dem-source-color: #bbbbbb;
+
+  background: var(--dem-bg);
+  font-family: var(--dem-body-font);
+}
+
+/* ── Title ─────────────────────────── */
+.avdsr-dem-title {
+  font-family: var(--dem-title-font);
+  font-size: var(--dem-title-size);
+  font-weight: 400;
+  color: var(--dem-title-color);
+  letter-spacing: .04em;
+  line-height: 1.2;
+  margin: 0 0 20px;
+}
+
+/* ── Tabs ──────────────────────────── */
+.avdsr-dem-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.avdsr-dem-tab {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 18px;
+  border-radius: var(--dem-tab-radius);
+  border: 1.5px solid var(--dem-tab-border);
+  background: transparent;
+  color: var(--dem-tab-color);
+  font-size: .82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.avdsr-dem-tab:hover { border-color: var(--dem-tab-active-bg); color: var(--dem-tab-active-bg); }
+.avdsr-dem-tab--active {
+  background: var(--dem-tab-active-bg);
+  border-color: var(--dem-tab-active-bg);
+  color: var(--dem-tab-active-color);
+}
+
+/* ── Panel ─────────────────────────── */
+.avdsr-dem-panel { display: none; }
+.avdsr-dem-panel--active { display: block; }
+
+/* ── Intro text ─────────────────────── */
+.avdsr-dem-intro {
+  font-size: .875rem;
+  color: var(--dem-desc-color);
+  line-height: 1.7;
+  margin: 0 0 4px;
+  max-width: 680px;
+}
+
+/* ── Divider ────────────────────────── */
+.avdsr-dem-divider {
+  height: 1px;
+  background: var(--dem-divider);
+  margin: 20px 0;
+}
+
+/* ── Key stats row ──────────────────── */
+.avdsr-dem-stats {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+.avdsr-dem-stat {
+  flex: 1;
+  padding: 0 24px 0 0;
+}
+.avdsr-dem-stat:first-child { padding-left: 0; }
+
+.avdsr-dem-stat-sep {
+  width: 1px;
+  background: var(--dem-divider);
+  margin: 0 24px;
+  flex-shrink: 0;
+}
+
+.avdsr-dem-stat-val {
+  font-size: var(--dem-stat-val-size);
+  font-family: var(--dem-stat-val-font);
+  font-weight: 400;
+  color: var(--dem-stat-val-color);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.avdsr-dem-stat-label {
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: var(--dem-stat-label-color);
+  text-transform: uppercase;
+}
+
+/* ── Charts row ─────────────────────── */
+.avdsr-dem-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+.avdsr-dem-chart-title {
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  color: var(--dem-stat-label-color);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+/* ── Age bar chart ──────────────────── */
+.avdsr-dem-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.avdsr-dem-bar-track {
+  flex: 1;
+  height: 8px;
+  background: var(--dem-bar-bg);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.avdsr-dem-bar-fill {
+  height: 100%;
+  background: var(--dem-bar-fill);
+  border-radius: 100px;
+  width: 0;
+  transition: width 1s cubic-bezier(.4,0,.2,1);
+}
+
+.avdsr-dem-bar-label {
+  font-size: .72rem;
+  color: var(--dem-bar-label);
+  white-space: nowrap;
+  min-width: 80px;
+  text-align: right;
+}
+
+/* ── Education stacked bar ──────────── */
+.avdsr-dem-edu-stack {
+  display: flex;
+  height: 10px;
+  border-radius: 100px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  gap: 2px;
+}
+
+.avdsr-dem-edu-seg {
+  height: 100%;
+  transition: width 1s cubic-bezier(.4,0,.2,1);
+}
+
+.avdsr-dem-edu-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--dem-divider);
+  font-size: .8rem;
+}
+.avdsr-dem-edu-row:last-child { border-bottom: none; }
+
+.avdsr-dem-edu-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.avdsr-dem-edu-name { flex: 1; color: #444; }
+
+.avdsr-dem-edu-val {
+  font-size: .75rem;
+  color: var(--dem-stat-label-color);
+  white-space: nowrap;
+}
+
+/* ── Source ─────────────────────────── */
+.avdsr-dem-source {
+  font-size: .72rem;
+  color: var(--dem-source-color);
+  margin-top: 24px;
+}
+
+.avdsr-dem-error {
+  padding: 14px 18px;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  font-size: .875rem;
+  color: #991b1b;
+}
+
+/* ── Responsive ─────────────────────── */
+@media (max-width: 680px) {
+  .avdsr-dem-stats { flex-direction: column; gap: 16px; }
+  .avdsr-dem-stat-sep { display: none; }
+  .avdsr-dem-stat { padding: 0; }
+  .avdsr-dem-charts { grid-template-columns: 1fr; gap: 28px; }
+}

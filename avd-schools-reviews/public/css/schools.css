@@ -1,0 +1,374 @@
+/*
+ * AVD Map Guide — Schools Section CSS
+ */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* ── SECTION ──────────────────────────────────── */
+.avdsr-sch-wrap {
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 24px 56px;
+}
+
+/* ── HEADER ───────────────────────────────────── */
+.avdsr-sch-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.avdsr-sch-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: #111;
+  margin: 0 0 6px;
+  line-height: 1.15;
+}
+.avdsr-sch-subheading {
+  font-size: .875rem;
+  color: #888;
+  margin: 0;
+}
+
+/* ── FILTER BUTTON ────────────────────────────── */
+.avdsr-sch-filter {
+  position: relative;
+  flex-shrink: 0;
+}
+.avdsr-sch-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1.5px solid #111;
+  border-radius: 4px;
+  background: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #111;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.avdsr-sch-filter-btn:hover { background: #111; color: #fff; }
+.avdsr-sch-arrow { font-size: 1rem; line-height: 1; }
+
+/* Dropdown — hidden by default */
+.avdsr-sch-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 200px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.13);
+  z-index: 9999;
+  overflow: hidden;
+}
+.avdsr-sch-dropdown.avdsr-open { display: block; }
+
+.avdsr-sch-dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 12px 18px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .88rem;
+  color: #333;
+  cursor: pointer;
+  border-bottom: 1px solid #f5f5f5;
+  background: none;
+  text-align: left;
+}
+.avdsr-sch-dropdown-item:last-child { border-bottom: none; }
+.avdsr-sch-dropdown-item:hover { background: #f7f7f7; }
+.avdsr-sch-dropdown-item--top-rated {
+  font-weight: 700;
+  border-bottom: 2px solid #eee;
+  margin-bottom: 2px;
+}
+
+/* ── SCHOOL ROWS ──────────────────────────────── */
+.avdsr-sch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.avdsr-sch-row {
+  display: flex;
+  align-items: center;
+  background: #f7f7f7;
+  border-radius: 6px;
+  padding: 20px 24px;
+  cursor: pointer !important;
+  gap: 16px;
+  border: 1px solid transparent;
+  transition: background .15s;
+  pointer-events: auto !important;
+}
+.avdsr-sch-row:hover {
+  background: #efefef;
+  border-color: #e5e5e5;
+}
+.avdsr-sch-row.avdsr-hidden { display: none; }
+
+.avdsr-sch-name {
+  flex: 1;
+  font-weight: 700;
+  font-size: .95rem;
+  color: #111;
+}
+.avdsr-sch-meta {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-shrink: 0;
+}
+.avdsr-sch-phone { font-size: .875rem; color: #999; min-width: 30px; }
+.avdsr-sch-type, .avdsr-sch-grade {
+  font-size: .875rem;
+  font-weight: 600;
+  color: #333;
+  min-width: 50px;
+  text-align: center;
+}
+.avdsr-sch-stars { display: inline-flex; gap: 1px; }
+.avdsr-sch-star      { font-size: 1.05rem; color: #ddd; }
+.avdsr-sch-star.full { color: #f5a623; }
+.avdsr-sch-star.half { color: #f5a623; opacity: .55; }
+
+.avdsr-sch-empty {
+  text-align: center;
+  padding: 32px;
+  color: #aaa;
+  font-size: .88rem;
+}
+.avdsr-sch-error {
+  padding: 14px 18px;
+  background: #fff8e1;
+  border: 1px solid #ffd54f;
+  border-radius: 8px;
+  font-size: .88rem;
+  color: #7a5c00;
+}
+
+/* ── OVERLAY ──────────────────────────────────── */
+/* Appended to <body> via JS — never inside page content */
+.avdsr-sch-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,.4);
+  z-index: 999998;
+}
+.avdsr-sch-overlay.avdsr-open { display: block; }
+
+/* ── POPUP PANEL ──────────────────────────────── */
+/* Appended to <body> via JS — never inside page content */
+.avdsr-sch-popup {
+  display: none;
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: min(900px, 100vw);
+  background: #fff;
+  z-index: 999999;
+  overflow-y: auto;
+  box-shadow: -4px 0 40px rgba(0,0,0,.15);
+}
+.avdsr-sch-popup.avdsr-open {
+  display: block;
+  animation: avdsr-slide-in .25s ease forwards;
+}
+@keyframes avdsr-slide-in {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+.avdsr-sch-close-btn {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 16px 20px 8px;
+  background: #fff;
+  z-index: 10;
+}
+.avdsr-sch-close-btn button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #666;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+.avdsr-sch-close-btn button:hover { background: #f0f0f0; color: #111; }
+
+.avdsr-sch-popup-map {
+  width: 100%;
+  height: 300px;
+  background: #e8ecf0;
+}
+.avdsr-sch-popup-map iframe {
+  width: 100%; height: 100%; border: none; display: block;
+}
+.avdsr-sch-popup-body { padding: 28px 36px 48px; }
+
+.avdsr-sch-popup-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #111;
+  margin: 0 0 6px;
+}
+.avdsr-sch-popup-addr { font-size: .875rem; color: #999; margin: 0 0 20px; }
+.avdsr-sch-popup-rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.avdsr-sch-popup-rating .avdsr-sch-stars { font-size: 1.15rem; }
+.avdsr-sch-rating-count { font-size: .8rem; color: #aaa; }
+
+.avdsr-sch-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+}
+.avdsr-sch-grid-col {
+  border: 1px solid #ebebeb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.avdsr-sch-grid-row {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  padding: 10px 14px;
+  font-size: .8rem;
+  border-bottom: 1px solid #f5f5f5;
+  gap: 10px;
+}
+.avdsr-sch-grid-row:last-child { border-bottom: none; }
+.avdsr-sch-grid-row:nth-child(odd) { background: #fafafa; }
+.avdsr-sch-grid-lbl { color: #555; }
+.avdsr-sch-grid-val { color: #aaa; }
+.avdsr-sch-grid-val a { color: #4a90e2; text-decoration: none; }
+
+.avdsr-sch-feat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 14px;
+  font-size: .8rem;
+  color: #555;
+  border-bottom: 1px solid #f5f5f5;
+}
+.avdsr-sch-feat-row:last-child { border-bottom: none; }
+.avdsr-sch-feat-row:nth-child(odd) { background: #fafafa; }
+.avdsr-sch-feat-dot {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  background: transparent;
+  flex-shrink: 0;
+  display: inline-block;
+  transition: background .3s, border-color .3s;
+}
+/* Filled green — confirmed Yes */
+.avdsr-sch-feat-dot--yes {
+  background: #16a34a;
+  border-color: #16a34a;
+}
+/* Filled amber — other value (e.g. Schoolwide). Hover tooltip shows value. */
+.avdsr-sch-feat-dot--other {
+  background: #d97706;
+  border-color: #d97706;
+  cursor: help;
+}
+/* Pulsing while NCES loading */
+.avdsr-sch-feat-dot--loading {
+  border-color: #e8e8f0;
+  animation: avdsr-dot-pulse .9s ease-in-out infinite;
+}
+@keyframes avdsr-dot-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .35; }
+}
+
+/* ── NCES Skeleton shimmer ───────────────────── */
+.avdsr-nces-skeleton {
+  display: inline-block;
+  width: 60px;
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #f0f0f5 25%, #e4e4ee 50%, #f0f0f5 75%);
+  background-size: 200% 100%;
+  animation: avdsr-shimmer 1.2s infinite;
+  vertical-align: middle;
+}
+@keyframes avdsr-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Fade-in when NCES data arrives */
+.avdsr-nces-loaded {
+  animation: avdsr-fade-in .4s ease;
+}
+@keyframes avdsr-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.avdsr-sch-maps-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 18px;
+  font-size: .78rem;
+  color: #4a90e2;
+  text-decoration: none;
+}
+.avdsr-sch-maps-link:hover { text-decoration: underline; }
+
+.avdsr-sch-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 16px;
+  color: #bbb;
+  font-size: .88rem;
+}
+.avdsr-sch-spinner {
+  width: 28px; height: 28px;
+  border: 2.5px solid #eee;
+  border-top-color: #888;
+  border-radius: 50%;
+  animation: avdsr-spin .7s linear infinite;
+}
+@keyframes avdsr-spin { to { transform: rotate(360deg); } }
+
+/* ── RESPONSIVE ───────────────────────────────── */
+@media (max-width: 760px) {
+  .avdsr-sch-meta { gap: 12px; flex-wrap: wrap; }
+  .avdsr-sch-grid { grid-template-columns: 1fr; }
+  .avdsr-sch-popup-body { padding: 20px 18px 40px; }
+}

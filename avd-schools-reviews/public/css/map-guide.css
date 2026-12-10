@@ -1,0 +1,291 @@
+/* AVD Schools and Reviews — Map Guide Widget */
+
+.avdsr-mg-wrap {
+  --mg-welcome-bg:       rgba(20, 20, 20, 0.78);
+  --mg-welcome-color:    #ffffff;
+  --mg-welcome-eyebrow:  rgba(255, 255, 255, 0.72);
+  --mg-welcome-font:     'Georgia', serif;
+  --mg-welcome-size:     1.85rem;
+  --mg-welcome-spacing:  .12em;
+  --mg-welcome-eyebrow-size: .82rem;
+  --mg-welcome-eyebrow-spacing: .25em;
+  --mg-welcome-pad-x:    44px;
+  --mg-welcome-pad-y:    24px;
+  --mg-welcome-min-width: 320px;
+
+  --mg-tab-bg:           #111111;
+  --mg-tab-color:        #ffffff;
+  --mg-tab-active-bg:    #ffffff;
+  --mg-tab-active-color: #111111;
+  --mg-tab-size:         52px;
+  --mg-tab-gap:          14px;
+  --mg-tab-border-color: transparent;
+
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  font-family: inherit;
+}
+
+/* ── Map container ──────────────────────────── */
+.avdsr-mg-map {
+  width: 100%;
+  height: 640px;
+  background: #e9eef2;
+}
+
+/* Hide GMaps default controls/labels we don't want */
+.avdsr-mg-wrap .gm-style-cc,
+.avdsr-mg-wrap .gm-style-mtc,
+.avdsr-mg-wrap .gm-fullscreen-control {
+  display: none !important;
+}
+
+/* ── Welcome banner overlay ─────────────────── */
+.avdsr-mg-welcome {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--mg-welcome-bg);
+  color: var(--mg-welcome-color);
+  padding: var(--mg-welcome-pad-y) var(--mg-welcome-pad-x);
+  text-align: center;
+  pointer-events: none;
+  z-index: 5;
+  min-width: var(--mg-welcome-min-width);
+  transition: opacity .35s ease;
+}
+
+.avdsr-mg-welcome--hidden { opacity: 0; pointer-events: none; }
+
+.avdsr-mg-welcome-eyebrow {
+  font-size: var(--mg-welcome-eyebrow-size);
+  font-weight: 600;
+  letter-spacing: var(--mg-welcome-eyebrow-spacing);
+  color: var(--mg-welcome-eyebrow);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.avdsr-mg-welcome-name {
+  font-family: var(--mg-welcome-font);
+  font-size: var(--mg-welcome-size);
+  font-weight: 600;
+  letter-spacing: var(--mg-welcome-spacing);
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+/* ── Category tabs ─────────────────────────── */
+.avdsr-mg-tabs {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--mg-tab-gap);
+  z-index: 6;
+}
+
+.avdsr-mg-tab {
+  position: relative;
+  width: var(--mg-tab-size);
+  height: var(--mg-tab-size);
+  border-radius: 50%;
+  background: var(--mg-tab-bg);
+  color: var(--mg-tab-color);
+  border: 1.5px solid var(--mg-tab-border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background .2s, color .2s, transform .15s, border-color .2s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+}
+
+.avdsr-mg-tab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+}
+
+.avdsr-mg-tab[aria-pressed="true"] {
+  background: var(--mg-tab-active-bg);
+  color: var(--mg-tab-active-color);
+}
+
+.avdsr-mg-tab-icon {
+  width: 60%;
+  height: 60%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avdsr-mg-tab-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.avdsr-mg-tab-tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: #111;
+  color: #fff;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  padding: 5px 11px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+
+.avdsr-mg-tab:hover .avdsr-mg-tab-tip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Loading spinner ──────────────────────── */
+.avdsr-mg-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.85);
+  z-index: 10;
+  transition: opacity .3s;
+}
+.avdsr-mg-loading--hidden { opacity: 0; pointer-events: none; }
+
+.avdsr-mg-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #ddd;
+  border-top-color: #111;
+  border-radius: 50%;
+  animation: avdsr-mg-spin .8s linear infinite;
+}
+
+@keyframes avdsr-mg-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Marker styles (injected via JS for Google) ─── */
+.avdsr-mg-marker {
+  width: 28px;
+  height: 36px;
+  position: relative;
+  transform: translate(-50%, -100%);
+}
+.avdsr-mg-marker svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.25));
+}
+
+/* Mapbox marker container — Mapbox positions the parent */
+.mapboxgl-marker .avdsr-mg-marker { transform: none; }
+
+/* ── Error ───────────────────────────────── */
+.avdsr-mg-error {
+  padding: 14px 18px;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  font-size: .875rem;
+  color: #991b1b;
+}
+
+/* ── Responsive ──────────────────────────── */
+@media (max-width: 600px) {
+  .avdsr-mg-welcome {
+    --mg-welcome-pad-x: 28px;
+    --mg-welcome-pad-y: 18px;
+    --mg-welcome-min-width: 240px;
+  }
+  .avdsr-mg-welcome-name { font-size: 1.4rem; }
+  .avdsr-mg-tabs { gap: 10px; bottom: 18px; }
+  .avdsr-mg-tab { width: 44px; height: 44px; }
+}
+
+
+/* ── Error overlay (visible when map fails to load) ──────────── */
+.avdsr-mg-fail {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #f8f8fb;
+  color: #333;
+  padding: 40px;
+  z-index: 4;
+}
+.avdsr-mg-fail-icon {
+  font-size: 2.2rem;
+  margin-bottom: 14px;
+  color: #d94343;
+}
+.avdsr-mg-fail-msg {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 10px;
+  font-family: inherit;
+}
+.avdsr-mg-fail-hint {
+  font-size: .82rem;
+  color: #666;
+  line-height: 1.7;
+  max-width: 520px;
+}
+.avdsr-mg-fail-hint strong { color: #111; }
+.avdsr-mg-fail-note {
+  margin-top: 14px;
+  font-size: .68rem;
+  color: #aaa;
+  font-style: italic;
+}
+.avdsr-mg-fail--minimal { background: #f0f4f7; }
+.avdsr-mg-fail--minimal .avdsr-mg-fail-msg { font-size: .85rem; font-weight: 400; color: #888; }
+
+/* ── Defensive CSS: ensure the wrap establishes positioning context
+   even if a theme injects different rules. Specificity-only, no !important. */
+div.avdsr-mg-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+div.avdsr-mg-wrap .avdsr-mg-tabs {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+div.avdsr-mg-wrap .avdsr-mg-tab {
+  border-radius: 50%;
+  border-width: 1.5px;
+  border-style: solid;
+  border-color: var(--mg-tab-border-color, transparent);
+  background: var(--mg-tab-bg, #111111);
+  color: var(--mg-tab-color, #ffffff);
+  width: var(--mg-tab-size, 52px);
+  height: var(--mg-tab-size, 52px);
+  padding: 0;
+  font-family: inherit;
+  outline: none;
+}
+div.avdsr-mg-wrap .avdsr-mg-tab[aria-pressed="true"] {
+  background: var(--mg-tab-active-bg, #ffffff);
+  color: var(--mg-tab-active-color, #111111);
+}
